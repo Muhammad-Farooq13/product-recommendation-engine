@@ -1,0 +1,49 @@
+# =============================================================================
+# Product Recommendation Engine - Central Configuration
+# =============================================================================
+
+project:
+  name: "product-recommendation-engine"
+  version: "1.0.0"
+  seed: 42
+
+data:
+  n_users: 2000
+  n_items: 500
+  n_latent_segments: 8      # true underlying taste segments used to generate synthetic interactions
+  raw_dir: "data/raw"
+  interactions_path: "data/raw/interactions.csv"
+  items_path: "data/raw/items.csv"
+  users_path: "data/raw/users.csv"
+  test_holdout_fraction: 0.2   # per-user leave-out for evaluation
+  cold_start_item_fraction: 0.05  # fraction of items with zero training interactions (simulates new products)
+
+categories:
+  - electronics
+  - home_kitchen
+  - books
+  - sports_outdoors
+  - beauty
+  - toys
+  - fashion
+
+als:
+  n_factors: 8
+  n_iterations: 30
+  regularization: 0.01
+  confidence_scaling: 5.0   # alpha in Hu/Koren/Volinsky: confidence = 1 + alpha * interaction_count
+
+evaluation:
+  k: 10   # for precision@k, recall@k, ndcg@k
+
+artifacts:
+  model_dir: "artifacts/models"
+  reports_dir: "artifacts/reports"
+  als_model_path: "artifacts/models/als_model.npz"
+  content_model_path: "artifacts/models/content_similarity.npz"
+  metadata_path: "artifacts/models/model_metadata.json"
+
+api:
+  host: "0.0.0.0"
+  port: 8003
+  default_top_k: 10

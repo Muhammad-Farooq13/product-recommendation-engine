@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-recommendation-engine"
+version = "1.0.0"
+description = "Hybrid product recommendation engine: from-scratch ALS matrix factorization for collaborative filtering, with a content-based fallback for cold-start items."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Muhammad Farooq Shafi", email = "mfarooqsgafee333@gmail.com" }
+]
+keywords = ["recommendation-system", "collaborative-filtering", "matrix-factorization", "als", "cold-start", "fastapi"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
